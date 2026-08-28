@@ -1,0 +1,325 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Paleta Licorería El Dorado - High-End Light & Gold Accent */
+    --gold-primary: #d4af37;       /* Dorado Champagne */
+    --gold-hover: #b89228;         /* Dorado Oscuro Hover */
+    --gold-dark: #aa7c11;          /* Dorado Bronce */
+    --gold-gradient: linear-gradient(135deg, #fcd34d 0%, #d4af37 50%, #aa7c11 100%);
+    
+    --navy-dark: #0f172a;          /* Azul Oscuro Elegante para Sidebars */
+    --black-deep: #0a0a0c;         
+    
+    --bg-main: #f8fafc;            /* Fondo General Claro y Limpio */
+    --text-dark: #0f172a;          /* Texto Oscuro para lectura clara */
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --border-gold: rgba(212, 175, 55, 0.4);
+    
+    --sidebar-width: 270px;
+    --header-height: 70px;
+    
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+    --shadow-hover: 0 20px 35px -10px rgba(15, 23, 42, 0.12);
+    
+    --font-heading: 'Cinzel', serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* =========================================================
+   BARRA DE DESPLAZAMIENTO PERSONALIZADA (CUSTOM SCROLLBAR)
+   ========================================================= */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0c;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gold-gradient);
+    border-radius: 10px;
+    border: 2px solid #0a0a0c;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #ffffff 0%, #d4af37 100%);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+}
+
+.sidebar-menu::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar-menu::-webkit-scrollbar-track {
+    background: rgba(10, 10, 12, 0.5);
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.4);
+    border-radius: 10px;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.8);
+}
+
+h1, h2, h3, h4, h5, h6, .brand-font {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* =========================================================
+   SIDEBAR LAYOUT STYLES - BLACK & GOLD LIQUOR STORE
+   ========================================================= */
+
+.app-sidebar {
+    width: 270px !important;
+    background: linear-gradient(180deg, #070709 0%, #0e0e12 100%) !important;
+    color: #ffffff !important;
+    position: fixed !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    z-index: 1040 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    border-right: 1px solid rgba(212, 175, 55, 0.25) !important;
+    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.8) !important;
+}
+
+.sidebar-link {
+    display: flex !important;
+    align-items: center !important;
+    padding: 12px 18px !important;
+    color: #94a3b8 !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+    border-radius: 12px !important;
+    margin-bottom: 4px !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    border: 1px solid transparent !important;
+}
+
+.sidebar-link i {
+    font-size: 1.2rem !important;
+    color: #d4af37 !important;
+    transition: all 0.25s ease !important;
+}
+
+.sidebar-link:hover {
+    color: #ffffff !important;
+    background: rgba(212, 175, 55, 0.1) !important;
+    border-color: rgba(212, 175, 55, 0.3) !important;
+    transform: translateX(5px) !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
+}
+
+.sidebar-link:hover i {
+    transform: scale(1.15) rotate(-5deg);
+    color: #f3e5ab !important;
+}
+
+.sidebar-link.active {
+    color: #0a0a0c !important;
+    background: var(--gold-gradient) !important;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4) !important;
+    border: 1px solid #f3e5ab !important;
+}
+
+.sidebar-link.active i {
+    color: #0a0a0c !important;
+}
+
+/* CONTENIDO PRINCIPAL */
+.app-main-content {
+    margin-left: 270px !important;
+    padding-top: 95px !important;
+    padding-bottom: 40px !important;
+    width: calc(100% - 270px) !important;
+    min-height: 100vh !important;
+    background-color: var(--bg-main) !important;
+}
+
+/* Modales Personalizados */
+.modal-content-custom {
+    background-color: #ffffff !important;
+    color: var(--text-dark) !important;
+    border-radius: var(--radius-lg);
+    border: none;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.modal-header-navy {
+    background: linear-gradient(135deg, #070709 0%, #16161e 100%);
+    color: var(--gold-primary);
+    padding: 20px 24px;
+    border-bottom: 3px solid var(--gold-primary);
+}
+
+/* Tarjetas KPI Top */
+.kpi-card {
+    background: #ffffff !important;
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: var(--shadow-card) !important;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text-dark) !important;
+}
+
+.kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover) !important;
+}
+
+.kpi-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* Botones Premium Dorado Luxury */
+.btn-gold, .btn-gold-action {
+    background: var(--gold-gradient) !important;
+    color: #0a0a0c !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.5px !important;
+    text-transform: uppercase !important;
+    font-size: 0.85rem !important;
+    border: 1px solid #fcd34d !important;
+    border-radius: 12px !important;
+    padding: 12px 28px !important;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3) !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-gold:hover, .btn-gold-action:hover {
+    background: linear-gradient(135deg, #ffffff 0%, #d4af37 100%) !important;
+    transform: translateY(-2px) scale(1.02) !important;
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5) !important;
+    color: #0a0a0c !important;
+}
+
+/* Tablas Full Width en Modo Claro */
+.card-table-container {
+    background: #ffffff !important;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color) !important;
+    box-shadow: var(--shadow-card) !important;
+    overflow: hidden;
+}
+
+.table-header-bar {
+    padding: 20px 28px;
+    background: #ffffff !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.table-modern {
+    margin-bottom: 0;
+    color: var(--text-dark);
+}
+
+.table-modern th {
+    background: #f8fafc !important;
+    color: var(--text-muted) !important;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 16px 28px;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.table-modern td {
+    padding: 18px 28px;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border-color) !important;
+    background-color: #ffffff !important;
+    color: var(--text-dark) !important;
+}
+
+.table-modern tr:hover td {
+    background-color: #f1f5f9 !important;
+}
+
+/* Inputs y Selects Claros */
+.form-control, .form-select {
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #080b13 !important;
+    border-radius: 10px !important;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #ffffff !important;
+    border-color: var(--gold-primary) !important;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3) !important;
+    color: #0f172a !important;
+}
+
+/* Tarjetas Generales en Vistas */
+.card {
+    background-color: #ffffff !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-dark) !important;
+    box-shadow: var(--shadow-card) !important;
+}
+
+/* Badge Dorado */
+.badge-gold {
+    background: rgba(212, 175, 55, 0.15);
+    color: #aa7c11;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+/* FOOTER FUSIONADO CON EL SIDEBAR Y AL LÍMITE DE LA PANTALLA */
+.app-footer-full {
+    margin-left: -24px !important;
+    margin-right: -24px !important;
+    margin-bottom: -40px !important;
+    width: calc(100% + 48px) !important;
+    border-radius: 0 !important;
+    box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.15) !important;
+}
+
+.hover-gold {
+    transition: all 0.25s ease !important;
+}
+
+.hover-gold:hover {
+    color: var(--gold-primary) !important;
+    opacity: 1 !important;
+    transform: translateX(3px);
+}
